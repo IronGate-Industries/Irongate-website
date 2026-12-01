@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy | IronGate Industries</title>
+  <meta name="description" content="How IronGate Industries handles personal information across its website, accounts and connected services." />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #000000;
+      color: #FFFFFF;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* --- Top Navigation Bar --- */
+    header {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 40px;
+      font-size: 14px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .logo img {
+      height: 36px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      color: #D1D1D1;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #FFFFFF;
+    }
+
+    /* --- Dropdown Menu for "Systems" --- */
+    .nav-dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .nav-dropdown-btn {
+      background: none;
+      border: none;
+      color: #D1D1D1;
+      font-family: inherit;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 0;
+      transition: color 0.2s;
+    }
+
+    .nav-dropdown-btn:hover,
+    .nav-dropdown.open .nav-dropdown-btn {
+      color: #FFFFFF;
+    }
+
+    .nav-dropdown-btn .chevron {
+      transition: transform 0.2s ease;
+      display: inline-block;
+    }
+
+    .nav-dropdown.open .chevron {
+      transform: rotate(180deg);
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 12px);
+      left: 0;
+      min-width: 170px;
+      background-color: #111111;
+      border: 1px solid #2E2E2E;
+      border-radius: 12px;
+      padding: 6px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75);
+      z-index: 100;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-dropdown.open .dropdown-menu {
+      display: flex;
+    }
+
+    .dropdown-menu a {
+      color: #D1D1D1;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      display: block;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .dropdown-menu a:hover {
+      background-color: #1F1F1F;
+      color: #FFFFFF;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-right a,
+    .icon-btn {
+      color: #D1D1D1;
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+
+    .nav-right a:hover,
+    .icon-btn:hover {
+      color: #FFFFFF;
+    }
+
+    /* --- Hero Section --- */
+    .hero {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 60px 80px;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 32px;
+    }
+
+    .hero-headline {
+      font-size: 46px;
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+
+    .btn-learn-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      background-color: #FFFFFF;
+      color: #000000;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 14px;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn-learn-more:hover {
+      background-color: #E5E5E5;
+      transform: translateY(-1px);
+    }
+
+    .hero-visual {
+      flex: 1;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .hero-visual img {
+      max-width: 480px;
+      width: 100%;
+      height: auto;
+      border-radius: 20px;
+      object-fit: contain;
+    }
+
+    /* Subtle Footer */
+    footer {
+      padding: 24px 40px;
+      border-top: 1px solid #1F1F1F;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: #7A7A7A;
+    }
+
+    footer a {
+      color: #A0A0A0;
+      text-decoration: none;
+      margin-left: 20px;
+    }
+
+    footer a:hover {
+      color: #FFFFFF;
+    }
+
+    /* --- Custom user menu --- */
+    .user-menu { position: relative; }
+    .user-btn {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: #1F1F1F;
+      border: 1px solid #3A3A3A;
+      color: #D1D1D1;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .user-btn:hover, .user-menu.open .user-btn { border-color: #777; color: #FFF; }
+    .user-pop {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 12px);
+      width: 290px;
+      background: #111111;
+      border: 1px solid #2E2E2E;
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75);
+      z-index: 100;
+    }
+    .user-menu.open .user-pop { display: block; }
+    .user-name { font-size: 15px; font-weight: 600; color: #FFF; }
+    .user-email { font-size: 13px; color: #9A9A9A; margin-top: 2px; word-break: break-all; }
+    .user-divider { height: 1px; background: #2E2E2E; margin: 12px 0; }
+    .user-label { font-size: 12px; color: #7A7A7A; margin-bottom: 6px; }
+    .user-action {
+      width: 100%;
+      display: block;
+      text-align: left;
+      background: none;
+      border: none;
+      color: #D1D1D1;
+      font-family: inherit;
+      font-size: 14px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s, color 0.15s;
+    }
+    .user-action:hover { background: #1F1F1F; color: #FFF; }
+    .user-action.primary { background: #FFF; color: #000; font-weight: 600; text-align: center; }
+    .user-action.primary:hover { background: #E5E5E5; color: #000; }
+    .user-action small { display: block; color: #7A7A7A; font-size: 12px; }
+
+    @media (max-width: 960px) {
+      header {
+        padding: 16px 20px;
+      }
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        flex-direction: column;
+        padding: 40px 24px;
+        text-align: left;
+      }
+      .hero-headline {
+        font-size: 32px;
+      }
+      footer {
+        flex-direction: column;
+        gap: 12px;
+        padding: 20px;
+      }
+    }
+
+    /* Updates and editorial pages */
+    .nav-links a[aria-current="page"] { color: #fff; }
+    .updates-main { flex: 1; width: 100%; max-width: 1260px; margin: 0 auto; padding: 80px 40px 96px; }
+    .updates-label { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #aaa; font-weight: 600; }
+    .updates-title { font-size: clamp(36px, 5vw, 58px); line-height: 1.12; letter-spacing: -.035em; font-weight: 500; margin: 14px 0 36px; }
+    .update-card { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 36px; padding: 22px; border: 1px solid #292929; border-radius: 16px; color: inherit; text-decoration: none; background: #101010; transition: border-color .2s, background-color .2s; }
+    .update-card:hover { border-color: #666; background: #171717; }
+    .update-card:focus-visible, .back-link:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
+    .update-card img { display: block; width: 100%; height: auto; border-radius: 9px; border: 1px solid #333; }
+    .update-meta { font-size: 13px; line-height: 1.6; color: #a5a5a5; }
+    .update-card h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 500; line-height: 1.2; letter-spacing: -.025em; margin: 14px 0; }
+    .update-card p { color: #c6c6c6; font-size: 16px; line-height: 1.65; }
+    .read-article { display: inline-block; margin-top: 22px; font-size: 14px; font-weight: 600; color: #fff; }
+    .article-main { flex: 1; width: 100%; max-width: 1160px; margin: 0 auto; padding: 56px 40px 96px; }
+    .back-link { display: inline-block; margin-bottom: 38px; text-decoration: none; color: #bcbcbc; font-size: 14px; }
+    .back-link:hover { color: #fff; }
+    .article-title { font-size: clamp(34px, 5vw, 56px); font-weight: 500; letter-spacing: -.035em; line-height: 1.12; max-width: 980px; margin: 15px 0 20px; }
+    .article-figure { margin: 38px 0; }
+    .article-figure img { display: block; width: 100%; height: auto; border: 1px solid #303030; border-radius: 12px; }
+    .article-figure figcaption { color: #999; margin-top: 10px; font-size: 13px; }
+    .article-body { max-width: 760px; margin: 0 auto; font-size: 17px; line-height: 1.78; color: #d3d3d3; }
+    .article-body p { margin: 0 0 22px; }
+    .article-body h2 { color: #fff; font-weight: 500; font-size: 28px; letter-spacing: -.02em; line-height: 1.3; margin: 44px 0 16px; }
+    .article-body ul { margin: 0 0 24px; padding-left: 22px; }
+    .article-body li { padding-left: 4px; margin-bottom: 12px; }
+    .article-body strong { color: #fff; font-weight: 600; }
+    .article-signature { margin-top: 42px !important; }
+    @media (max-width: 960px) {
+      header { flex-wrap: wrap; gap: 16px; }
+      .nav-left { flex-wrap: wrap; gap: 16px; }
+      .nav-links { display: flex; flex-wrap: wrap; gap: 16px; }
+      .nav-right { flex-wrap: wrap; gap: 14px; }
+      .update-card { grid-template-columns: 1fr; gap: 22px; }
+      .updates-main, .article-main { padding: 44px 24px 64px; }
+    }
+    @media (max-width: 480px) {
+      .update-card { padding: 14px; }
+      .article-body { font-size: 16px; }
+    }
+  
+    /* Company information pages */
+    .company-main { flex: 1; width: 100%; max-width: 1260px; margin: 0 auto; padding: 80px 40px 96px; }
+    .company-intro { max-width: 900px; margin-bottom: 56px; }
+    .company-kicker { color: #aaa; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+    .company-title { font-size: clamp(38px, 5.5vw, 64px); font-weight: 500; line-height: 1.1; letter-spacing: -.035em; margin: 16px 0 24px; }
+    .company-lead { max-width: 800px; color: #c6c6c6; font-size: clamp(17px, 2vw, 20px); line-height: 1.7; }
+    .company-section { border-top: 1px solid #292929; padding: 36px 0; }
+    .company-section h2 { font-size: clamp(25px, 3vw, 34px); font-weight: 500; letter-spacing: -.02em; margin-bottom: 16px; }
+    .company-section p { max-width: 780px; font-size: 16px; line-height: 1.75; color: #c6c6c6; margin-bottom: 14px; }
+    .company-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin: 22px 0 0; }
+    .company-card { background: #101010; border: 1px solid #292929; padding: 26px; border-radius: 14px; }
+    .company-card h3 { font-weight: 500; font-size: 21px; margin-bottom: 12px; }
+    .company-card p { font-size: 15px; margin: 0; }
+    .company-feature { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; gap: 30px; border: 1px solid #292929; background: #101010; border-radius: 16px; padding: 24px; margin-top: 24px; }
+    .company-feature img { display: block; width: 100%; height: auto; border: 1px solid #303030; border-radius: 9px; }
+    .company-feature h3 { font-size: 30px; font-weight: 500; margin: 8px 0 14px; }
+    .company-links { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 24px; }
+    .company-link { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; border: 1px solid #3a3a3a; border-radius: 10px; padding: 12px 18px; font-size: 14px; transition: background-color .2s, border-color .2s; }
+    .company-link:hover { background: #202020; border-color: #777; }
+    .company-link:focus-visible, .nav-links a:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
+    .company-link.primary { color: #000; background: #fff; font-weight: 600; }
+    .company-link.primary:hover { background: #ddd; }
+    .nav-links a[aria-current="page"] { color: #fff; }
+    @media(max-width:960px) { .company-main { padding: 44px 24px 64px; } .company-grid { grid-template-columns: 1fr; } .company-feature { grid-template-columns: 1fr; gap: 22px; } }
+    @media(max-width:480px) { .company-feature, .company-card { padding: 18px; } }
+  
+    /* Legal pages */
+    .legal-main { flex:1; width:100%; max-width:1040px; margin:0 auto; padding:64px 40px 96px; }
+    .legal-main a { color:#e4e4e4; text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }
+    .legal-main a:hover { color:#fff; }
+    .legal-main a:focus-visible { outline:2px solid #fff; outline-offset:4px; }
+    .legal-date { color:#aaa; font-size:14px; margin:16px 0; }
+    .legal-section { border-top:1px solid #292929; padding:27px 0 20px; scroll-margin-top:24px; }
+    .legal-section h2 { font-size:24px; font-weight:500; line-height:1.35; margin-bottom:16px; letter-spacing:-.02em; }
+    .legal-section p, .legal-section li { color:#d1d1d1; font-size:16px; line-height:1.75; margin-bottom:13px; }
+    .legal-section strong { color:#fff; }
+    .legal-section ul { padding-left:24px; }
+    .legal-toc { background:#101010; border:1px solid #292929; border-radius:14px; padding:24px; margin:32px 0 38px; }
+    .legal-toc h2 { font-size:15px; font-weight:600; margin-bottom:14px; }
+    .legal-toc ol { columns:2; column-gap:32px; padding-left:22px; color:#aaa; }
+    .legal-toc li { break-inside:avoid; padding:5px 0; font-size:14px; line-height:1.55; }
+    .legal-related { border-top:1px solid #292929; padding-top:20px; }
+    @media(max-width:640px){.legal-main{padding:40px 24px 60px}.legal-toc ol{columns:1}.legal-section h2{font-size:21px}}
+</style>
+</head>
+<body>
+
+<!-- Top Navigation -->
+<header>
+  <div class="nav-left">
+    <a href="/" class="logo">
+      <img src="/public/4b81e99c953d4e4f8fb34dd45ff89a4311.png" alt="Irongate Industries" />
+    </a>
+
+    <nav class="nav-links">
+      <a href="/about/">About Us</a>
+      <a href="/what-we-do/">What We Do</a>
+      <a href="/updates/">Updates</a>
+
+      <!-- Systems Dropdown -->
+      <div class="nav-dropdown" id="systems-dropdown">
+        <button type="button" class="nav-dropdown-btn" id="systems-btn" aria-expanded="false">
+          Systems <span class="chevron">&#8964;</span>
+        </button>
+        <div class="dropdown-menu">
+          <a href="/software">Software</a>
+          <a href="/hardware">Hardware</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <div class="nav-right">
+    <button class="icon-btn" aria-label="Search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+    </button>
+
+    <a href="/payload">
+      Payload Bay<span id="nav-bay-count"></span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
+        <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+        <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/>
+        <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+      </svg>
+    </a>
+
+    <!-- Swaps between "Sign In" and the account menu -->
+    <div id="auth-nav-slot">
+      <a href="/signin/index.html">Sign In</a>
+    </div>
+  </div>
+</header>
+
+<main class="legal-main" id="main-content">
+  <div><p class="company-kicker">IronGate Industries / Legal</p><h1 class="company-title">Privacy Policy</h1><p class="legal-date">Last updated: December 1, 2026</p><p class="company-lead">How IronGate Industries handles personal information across its website, accounts and connected services.</p></div>
+  <nav class="legal-toc" aria-label="Contents"><h2>Contents</h2><ol><li><a href="#who-we-are-and-scope">Who we are and scope</a></li><li><a href="#information-we-process">Information we process</a></li><li><a href="#forge-ai-openrouter-and-claude">Forge AI: OpenRouter and Claude</a></li><li><a href="#cookies-and-browser-storage">Cookies and browser storage</a></li><li><a href="#purposes-and-legal-bases">Purposes and legal bases</a></li><li><a href="#service-providers-and-disclosures">Service providers and disclosures</a></li><li><a href="#retention-and-security">Retention and security</a></li><li><a href="#your-choices-and-rights">Your choices and rights</a></li><li><a href="#children-and-changes">Children and changes</a></li><li><a href="#contact">Contact</a></li></ol></nav>
+  <section class="legal-section" id="who-we-are-and-scope"><h2>1. Who we are and scope</h2><p>IronGate Industries LLC (“IronGate,” “we,” “us” or “our”) operates irongateindustries.com, IronGate accounts and related online services. This Privacy Policy describes personal information handling when you visit our website, create an account, use IronC Early Access or access connected features such as Forge. Independently operated websites, software and plugins may have separate privacy notices.</p></section>
+  <section class="legal-section" id="information-we-process"><h2>2. Information we process</h2><p><strong>Account and license information.</strong> We may process your name, email address, account identifier, authentication and verification information, session information, and account or license status to register, authenticate and administer your account. Clerk provides authentication and processes credentials and verification information, including information from a third-party identity provider if you use one.</p>
+<p><strong>Website and network information.</strong> Our hosting and connected services may receive IP addresses, browser or device details, requested resources, timestamps, security events and error information. GitHub Pages records visitor IP addresses for security purposes.</p>
+<p><strong>Correspondence and feedback.</strong> We receive information you provide when contacting us, requesting Early Access, or submitting feedback and support requests. Please do not include passwords, access tokens or unnecessary personal information.</p>
+<p><strong>IronC.</strong> Workspace files, preferences and project information are generally stored locally. Connected functions, including license verification, software updates, plugin downloads and AI assistance, may make network requests. Local storage does not mean that data submitted through connected features stays on the device.</p></section>
+  <section class="legal-section" id="forge-ai-openrouter-and-claude"><h2>3. Forge AI: OpenRouter and Claude</h2><p>Forge is IronC's integrated AI assistant. For cloud-based requests, IronGate uses OpenRouter to access Anthropic's Claude models. OpenRouter may route requests through an available inference provider for the selected Claude model. When you use Forge, transmitted content may include prompts, conversation history, attachments, images, source code and relevant project context selected by the feature, model settings and technical request information.</p>
+<p>We may process account identifiers, usage counts, token usage, cost and request metadata to authorize requests, enforce usage and spending limits, operate the service, and prevent abuse. OpenRouter and the selected inference provider process submitted content to provide AI responses. Their retention and training practices depend on the applicable provider, model, routing configuration and service terms. We do not guarantee zero data retention, exclusive routing to Anthropic-operated servers, or that all requests are excluded from training without verified settings and applicable agreements.</p>
+<p>Review your selected context before sending a request. Do not submit credentials, classified information, export-controlled technical data, trade secrets, or other restricted information unless you are authorized to share it and have verified that the selected service and arrangements meet your obligations. Use local workflows and avoid cloud features when external transmission is not permitted. IronC and Forge are not represented by this policy as certified or approved for any particular export-control or regulated-data environment.</p>
+<p>For more information, see <a href="https://openrouter.ai/privacy">OpenRouter's Privacy Policy</a>, <a href="https://openrouter.ai/docs/features/privacy-and-logging">OpenRouter's privacy and logging documentation</a>, and <a href="https://www.anthropic.com/legal">Anthropic's Legal Center</a>.</p></section>
+  <section class="legal-section" id="cookies-and-browser-storage"><h2>4. Cookies and browser storage</h2><p>Our website uses browser local storage to retain Payload Bay selections and remember recent account names and email addresses (up to five accounts on the device). Authentication services may use cookies and similar storage to maintain sign-in sessions, verify identity and protect against abuse.</p><p>You can sign out and clear website data using your browser settings. Clearing local browser storage does not delete your IronGate account or data held by service providers. Blocking authentication cookies may prevent sign-in. Be careful when using a shared device.</p></section>
+  <section class="legal-section" id="purposes-and-legal-bases"><h2>5. Purposes and legal bases</h2><p>We process information to provide and administer accounts and requested services, verify license eligibility, support Early Access, respond to inquiries, maintain service security and reliability, troubleshoot issues, manage resource usage and comply with legal obligations.</p><p>Where applicable law requires a legal basis, processing may be necessary to provide a requested service or perform a contract, pursue legitimate interests such as security and service operation, comply with a legal obligation, or rely on consent when required. Consent-based processing may be withdrawn without affecting the lawfulness of earlier processing.</p></section>
+  <section class="legal-section" id="service-providers-and-disclosures"><h2>6. Service providers and disclosures</h2><p>Providers supporting our services include:</p><ul><li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> — website hosting and software distribution.</li><li><a href="https://clerk.com/legal/privacy">Clerk</a> — account authentication and identity management.</li><li><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> — connected service infrastructure and security.</li><li><a href="https://openrouter.ai/privacy">OpenRouter</a> — AI request routing and processing.</li><li><a href="https://www.anthropic.com/legal">Anthropic (Claude)</a> and applicable inference providers — AI model services.</li></ul><p>Information may also be disclosed when legally required, including in response to valid legal process such as a subpoena, or as permitted by law to protect rights, safety and security. Providers may process information in the United States and other countries. Applicable cross-border transfer requirements depend on the service, location and law.</p></section>
+  <section class="legal-section" id="retention-and-security"><h2>7. Retention and security</h2><p>Retention depends on the information category, purpose, account status, provider settings, security needs and legal requirements. Local files and browser storage may remain until removed. Account deletion does not necessarily immediately remove backups, legally required records or records independently retained by providers.</p><p>We use authentication and security controls intended to protect information, but no system guarantees absolute security. Protect your credentials and device and report suspected unauthorized access.</p></section>
+  <section class="legal-section" id="your-choices-and-rights"><h2>8. Your choices and rights</h2><p>Depending on your jurisdiction, you may have rights to access, correct, delete, obtain a copy of, restrict or object to processing of personal information, withdraw consent, appeal a decision about a request, or complain to a privacy regulator. We may verify your identity and apply legally permitted exceptions.</p><p>To request account deletion or exercise applicable privacy rights, email <a href="mailto:contact@irongateindustries.com">contact@irongateindustries.com</a> with the subject “Privacy Request.” Do not send passwords or verification codes. You can also manage browser storage and decide whether to use optional cloud features.</p></section>
+  <section class="legal-section" id="children-and-changes"><h2>9. Children and changes</h2><p>Our services are not directed to children under 13. If you believe a child under 13 has provided personal information, contact us so we can investigate and take appropriate action. Users must meet applicable age and permission requirements.</p><p>We may revise this policy as our services or information practices change. We will update the revision date and provide additional notice or obtain consent where required by law.</p></section>
+  <section class="legal-section" id="contact"><h2>10. Contact</h2><p>IronGate Industries LLC<br>Website: <a href="https://irongateindustries.com/">irongateindustries.com</a><br>Email: <a href="mailto:contact@irongateindustries.com">contact@irongateindustries.com</a></p></section>
+  <p class="legal-related">Related document: <a href="/terms.html">Terms of Service</a></p>
+</main>
+
+<!-- Footer -->
+<footer>
+  <span>&copy; 2026 Irongate Industries. All rights reserved.</span>
+  <div>
+    <a href="/terms.html">Terms of Service</a>
+    <a href="/privacy.html">Privacy Policy</a>
+  </div>
+</footer>
+
+<!-- Clerk needs TWO scripts, both served from your Clerk Frontend API domain -->
+<script
+        defer
+        crossorigin="anonymous"
+        src="https://clerk.irongateindustries.com/npm/@clerk/ui@1/dist/ui.browser.js"
+        type="text/javascript">
+</script>
+<script
+        defer
+        crossorigin="anonymous"
+        data-clerk-publishable-key="pk_live_Y2xlcmsuaXJvbmdhdGVpbmR1c3RyaWVzLmNvbSQ"
+        src="https://clerk.irongateindustries.com/npm/@clerk/clerk-js@6/dist/clerk.browser.js"
+        type="text/javascript">
+</script>
+
+<script>
+  // ---- Payload Bay badge ----
+  function updatePayloadBadge() {
+    try {
+      const cart = JSON.parse(localStorage.getItem('irongate_payload_bay')) || [];
+      const totalUnits = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
+      const badge = document.getElementById('nav-bay-count');
+      if (badge) {
+        badge.textContent = totalUnits > 0 ? ` (${totalUnits})` : '';
+      }
+    } catch (e) {
+      // Ignore storage errors
+    }
+  }
+  updatePayloadBadge();
+  window.addEventListener('storage', updatePayloadBadge);
+
+  // ---- Systems dropdown ----
+  (function () {
+    const systemsDropdown = document.getElementById('systems-dropdown');
+    const systemsBtn = document.getElementById('systems-btn');
+    if (!systemsBtn || !systemsDropdown) return;
+
+    systemsBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = systemsDropdown.classList.toggle('open');
+      systemsBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!systemsDropdown.contains(e.target)) {
+        systemsDropdown.classList.remove('open');
+        systemsBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  })();
+
+  // ---- Clerk: swap "Sign In" for the account menu when signed in ----
+  window.addEventListener('load', async function () {
+    // Wait up to 5s for Clerk to attach
+    let tries = 0;
+    while (!window.Clerk && tries < 50) {
+      await new Promise((r) => setTimeout(r, 100));
+      tries++;
+    }
+    if (!window.Clerk) return;
+
+    try {
+      await window.Clerk.load({ ui: { ClerkUI: window.__internal_ClerkUICtor } });
+    } catch (err) {
+      console.error('Clerk failed to load:', err);
+      return;
+    }
+
+    const user = window.Clerk.user;
+    if (!user) return; // not signed in: keep the plain "Sign In" link
+
+    const email = (user.primaryEmailAddress && user.primaryEmailAddress.emailAddress) || '';
+    const name = user.fullName || email;
+
+    // ---- Remember accounts used on this browser (name + email only, never passwords) ----
+    const KEY = 'irongate_known_accounts';
+    const readKnown = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
+    const writeKnown = (list) => { try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, 5))); } catch (e) {} };
+
+    const others = readKnown().filter((a) => a.email && a.email !== email);
+    writeKnown([{ email, name }, ...others]);
+
+    // ---- Build the menu (textContent only, so names can't inject HTML) ----
+    const el = (tag, cls, text) => {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text) node.textContent = text;
+      return node;
+    };
+
+    const menu = el('div', 'user-menu');
+
+    const btn = el('button', 'user-btn');
+    btn.type = 'button';
+    btn.setAttribute('aria-label', 'Account menu');
+    btn.innerHTML =
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">' +
+            '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>';
+
+    const pop = el('div', 'user-pop');
+    pop.appendChild(el('div', 'user-name', name));
+    pop.appendChild(el('div', 'user-email', email));
+    pop.appendChild(el('div', 'user-divider'));
+
+    // Sign out, then open the sign-in page (optionally prefilled with an email)
+    async function switchTo(targetEmail) {
+      const url = '/signin/index.html' + (targetEmail ? '?email=' + encodeURIComponent(targetEmail) : '');
+      try {
+        await window.Clerk.signOut({ redirectUrl: url });
+      } catch (e) {
+        window.location.href = url;
+      }
+    }
+
+    // One-click switch to accounts used before on this browser
+    if (others.length) {
+      pop.appendChild(el('div', 'user-label', 'Recent accounts'));
+      others.forEach((acct) => {
+        const row = el('button', 'user-action');
+        row.type = 'button';
+        row.appendChild(document.createTextNode(acct.name || acct.email));
+        row.appendChild(el('small', '', acct.email));
+        row.addEventListener('click', () => switchTo(acct.email));
+        pop.appendChild(row);
+      });
+      pop.appendChild(el('div', 'user-divider'));
+    }
+
+    const switchBtn = el('button', 'user-action primary', 'Switch account');
+    switchBtn.type = 'button';
+    switchBtn.addEventListener('click', () => switchTo(''));
+    pop.appendChild(switchBtn);
+
+    const outBtn = el('button', 'user-action', 'Sign out');
+    outBtn.type = 'button';
+    outBtn.style.marginTop = '6px';
+    outBtn.addEventListener('click', async () => {
+      try { await window.Clerk.signOut({ redirectUrl: '/' }); } catch (e) { window.location.href = '/'; }
+    });
+    pop.appendChild(outBtn);
+
+    menu.appendChild(btn);
+    menu.appendChild(pop);
+
+    const slot = document.getElementById('auth-nav-slot');
+    slot.textContent = '';
+    slot.appendChild(menu);
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      menu.classList.toggle('open');
+    });
+    document.addEventListener('click', (e) => {
+      if (!menu.contains(e.target)) menu.classList.remove('open');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') menu.classList.remove('open');
+    });
+  });
+</script>
+
+</body>
+</html>
