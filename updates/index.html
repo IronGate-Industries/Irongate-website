@@ -369,7 +369,6 @@
       <a href="/about/">About Us</a>
       <a href="/what-we-do/">What We Do</a>
       <a href="/updates/" aria-current="page">Updates</a>
-      <a href="/creator-program/">Creator Program</a>
 
       <!-- Systems Dropdown -->
       <div class="nav-dropdown" id="systems-dropdown">
@@ -379,6 +378,13 @@
         <div class="dropdown-menu">
           <a href="/software">Software</a>
           <a href="/hardware">Hardware</a>
+        </div>
+      </div>
+      <div class="nav-dropdown" id="more-dropdown">
+        <button type="button" class="nav-dropdown-btn" id="more-btn" aria-expanded="false" aria-controls="more-menu">More <span class="chevron">&#8964;</span></button>
+        <div class="dropdown-menu" id="more-menu">
+          <a href="https://plugins.irongateindustries.com/">PlugGate</a>
+          <a href="/creator-program/">Creator Program</a>
         </div>
       </div>
     </nav>
@@ -593,5 +599,21 @@
   });
 </script>
 
+<script>
+(function () {
+  const menu = document.getElementById('more-dropdown');
+  const button = document.getElementById('more-btn');
+  if (!menu || !button) return;
+  function close() { menu.classList.remove('open'); button.setAttribute('aria-expanded','false'); }
+  button.addEventListener('click', function () {
+    const open = menu.classList.toggle('open');
+    button.setAttribute('aria-expanded', String(open));
+    const systems = document.getElementById('systems-dropdown');
+    if (systems) { systems.classList.remove('open'); document.getElementById('systems-btn')?.setAttribute('aria-expanded','false'); }
+  });
+  document.addEventListener('click', e => { if (!menu.contains(e.target)) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { close(); button.focus(); } });
+})();
+</script>
 </body>
 </html>
