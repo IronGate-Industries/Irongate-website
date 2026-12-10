@@ -504,7 +504,7 @@
 
             const bottom = el('div', 'card-bottom');
             if (p.id === 'ig-sw-ironc') bottom.appendChild(el('span', 'card-price', 'Early Access'));
-            else if (typeof p.price === 'number') bottom.appendChild(el('span', 'card-price', '
+            else if (typeof p.price === 'number') bottom.appendChild(el('span', 'card-price', String.fromCharCode(36) + p.price.toLocaleString()));
 
             bottom.appendChild(el('span', 'card-link', p.id === 'ig-sw-ironc' ? 'Early Access details →' : destination ? 'View details →' : 'Coming soon'));
 
