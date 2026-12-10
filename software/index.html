@@ -355,6 +355,7 @@
 
     <!-- Cards (or the empty message) are rendered here -->
     <section id="software-container"></section>
+    <section style="margin:28px 0;padding:24px;border:1px solid #444;border-radius:12px"><h2>IronC Early Access</h2><p style="margin:12px 0">Register your interest in upcoming invitation waves. Students, content creators and engineers with documented portfolios may qualify for priority access.</p><a class="btn-outline" href="/waitlist/">Join waitlist →</a></section>
 </main>
 
 <!-- Footer -->
@@ -502,7 +503,145 @@
             if (p.specs) card.appendChild(el('p', 'card-specs', p.specs));
 
             const bottom = el('div', 'card-bottom');
-            bottom.appendChild(el('span', 'card-price', '$' + (Number(p.price) || 0).toLocaleString()));
+            if (p.id === 'ig-sw-ironc') bottom.appendChild(el('span', 'card-price', 'Early Access'));
+            else if (typeof p.price === 'number') bottom.appendChild(el('span', 'card-price', '
+
+            bottom.appendChild(el('span', 'card-link', p.id === 'ig-sw-ironc' ? 'Early Access details →' : destination ? 'View details →' : 'Coming soon'));
+
+            card.appendChild(bottom);
+            grid.appendChild(card);
+        });
+
+        container.appendChild(grid);
+    }
+    renderSoftware();
+
+    // ---- Systems dropdown ----
+    (function () {
+        const dd = document.getElementById('systems-dropdown');
+        const btn = document.getElementById('systems-btn');
+        if (!dd || !btn) return;
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const open = dd.classList.toggle('open');
+            btn.setAttribute('aria-expanded', String(open));
+        });
+        document.addEventListener('click', (e) => {
+            if (!dd.contains(e.target)) {
+                dd.classList.remove('open');
+                btn.setAttribute('aria-expanded', 'false');
+            }
+        });
+    })();
+
+    // ---- Clerk: swap "Sign In" for the account menu when signed in ----
+    window.addEventListener('load', async function () {
+        let tries = 0;
+        while (!window.Clerk && tries < 50) {
+            await new Promise((r) => setTimeout(r, 100));
+            tries++;
+        }
+        if (!window.Clerk) return;
+
+        try {
+            await window.Clerk.load({ ui: { ClerkUI: window.__internal_ClerkUICtor } });
+        } catch (err) {
+            console.error('Clerk failed to load:', err);
+            return;
+        }
+
+        const user = window.Clerk.user;
+        if (!user) return; // keep the plain "Sign In" link
+
+        const email = (user.primaryEmailAddress && user.primaryEmailAddress.emailAddress) || '';
+        const name = user.fullName || email;
+
+        // Remember accounts used on this browser (name + email only, never passwords)
+        const KEY = 'irongate_known_accounts';
+        const readKnown = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
+        const writeKnown = (list) => { try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, 5))); } catch (e) {} };
+
+        const others = readKnown().filter((a) => a.email && a.email !== email);
+        writeKnown([{ email, name }, ...others]);
+
+        const menu = el('div', 'user-menu');
+
+        const btn = el('button', 'user-btn');
+        btn.type = 'button';
+        btn.setAttribute('aria-label', 'Account menu');
+        btn.innerHTML =
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">' +
+            '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>';
+
+        const pop = el('div', 'user-pop');
+        pop.appendChild(el('div', 'user-name', name));
+        pop.appendChild(el('div', 'user-email', email));
+        pop.appendChild(el('div', 'user-divider'));
+
+        async function switchTo(targetEmail) {
+            const url = '/signin/index.html' + (targetEmail ? '?email=' + encodeURIComponent(targetEmail) : '');
+            try { await window.Clerk.signOut({ redirectUrl: url }); }
+            catch (e) { window.location.href = url; }
+        }
+
+        if (others.length) {
+            pop.appendChild(el('div', 'user-label', 'Recent accounts'));
+            others.forEach((acct) => {
+                const row = el('button', 'user-action');
+                row.type = 'button';
+                row.appendChild(document.createTextNode(acct.name || acct.email));
+                row.appendChild(el('small', '', acct.email));
+                row.addEventListener('click', () => switchTo(acct.email));
+                pop.appendChild(row);
+            });
+            pop.appendChild(el('div', 'user-divider'));
+        }
+
+        const switchBtn = el('button', 'user-action primary', 'Switch account');
+        switchBtn.type = 'button';
+        switchBtn.addEventListener('click', () => switchTo(''));
+        pop.appendChild(switchBtn);
+
+        const outBtn = el('button', 'user-action', 'Sign out');
+        outBtn.type = 'button';
+        outBtn.style.marginTop = '6px';
+        outBtn.addEventListener('click', async () => {
+            try { await window.Clerk.signOut({ redirectUrl: '/' }); } catch (e) { window.location.href = '/'; }
+        });
+        pop.appendChild(outBtn);
+
+        menu.appendChild(btn);
+        menu.appendChild(pop);
+
+        const slot = document.getElementById('auth-nav-slot');
+        slot.textContent = '';
+        slot.appendChild(menu);
+
+        btn.addEventListener('click', (e) => { e.stopPropagation(); menu.classList.toggle('open'); });
+        document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.classList.remove('open'); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menu.classList.remove('open'); });
+    });
+</script>
+
+<script>
+(function () {
+  const menu = document.getElementById('more-dropdown');
+  const button = document.getElementById('more-btn');
+  if (!menu || !button) return;
+  function close() { menu.classList.remove('open'); button.setAttribute('aria-expanded','false'); }
+  button.addEventListener('click', function () {
+    const open = menu.classList.toggle('open');
+    button.setAttribute('aria-expanded', String(open));
+    const systems = document.getElementById('systems-dropdown');
+    if (systems) { systems.classList.remove('open'); document.getElementById('systems-btn')?.setAttribute('aria-expanded','false'); }
+  });
+  document.addEventListener('click', e => { if (!menu.contains(e.target)) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { close(); button.focus(); } });
+})();
+</script>
+</body>
+</html>
+ + p.price.toLocaleString()));
 
             bottom.appendChild(el('span', 'card-link', destination ? 'View details →' : 'Coming soon'));
 
