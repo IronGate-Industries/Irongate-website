@@ -598,7 +598,36 @@
                 transition: none !important;
             }
         }
-    </style>
+    
+/* IronGate account visual refresh */
+body{background:#111820;color:#171b22}
+header{min-height:76px;background:#202226;color:#fff;padding:18px 28px}
+header .nav-links,header .nav-right{display:none}
+header .logo img{height:38px}
+main{position:relative;isolation:isolate;max-width:none;margin:0;align-items:flex-start;justify-content:flex-start;gap:0;padding:34px 24px 44px;min-height:calc(100vh - 76px);background:radial-gradient(ellipse at 58% -12%,#f4f7fa 0%,#a6b8cc 16%,transparent 45%),radial-gradient(ellipse at 94% 75%,#3279d4 0%,#153f78 28%,transparent 62%),radial-gradient(ellipse at 9% 88%,#48617c 0%,transparent 50%),linear-gradient(145deg,#1b2636,#080d16 64%,#14283f)}
+main::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(125deg,transparent 35%,rgba(255,255,255,.13) 48%,transparent 62%)}
+.hero-section,.vertical-divider{display:none}
+.auth-section{width:100%;max-width:430px;background:#fff;border-radius:10px;padding:30px 28px;gap:13px;box-shadow:0 12px 50px #0002;color:#171b22}
+.account-heading{font-size:36px;line-height:1.1;letter-spacing:-1.5px;font-weight:650;margin:0 0 2px}
+.account-intro{font-size:15px;line-height:1.55;color:#454b55;margin-bottom:12px}
+.auth-btn,.btn-google,.btn-microsoft,.btn-github{border:1px solid #c7cbd0;border-radius:999px;background:white;color:#20242a;position:relative;justify-content:center;height:48px;font-size:16px;font-weight:500}
+.auth-btn svg{position:absolute;left:22px}
+.auth-btn:hover:not(:disabled){background:#edf2f8;border-color:#879bb4}
+#email-input{background:#fff;color:#171b22;border:1px solid #b9c1cb;border-radius:8px}
+#email-input:focus{border-color:#2465b8}
+.btn-launch{background:#185ab0;color:#fff;border-color:#185ab0}
+.btn-launch:hover:not(:disabled){background:#124c98;color:white}
+.or-divider{color:#747b85}.or-divider::before,.or-divider::after{background:#d5d9df}
+.legal-text{border-top:1px solid #d5d9df;padding-top:20px;margin-top:12px;color:#454b55;text-align:left;line-height:1.6}
+.legal-text a{color:#185ab0}
+#auth-status{color:#25633c}#auth-status.error{color:#b42318}
+#desktop-notice{background:#edf2f8;color:#24364b;border-color:#b9c9dc}#desktop-notice.error{color:#a32626}#desktop-notice.ok{color:#25633c}
+#switch-account-btn{color:#185ab0}
+.auth-modal{background:#fff;color:#171b22;border-color:#d1d5db;max-height:calc(100dvh - 40px);overflow:auto}
+.modal-title{color:#171b22}.modal-subtitle,.security-notice{color:#505967}.modal-input,.factor-select{background:white;color:#171b22;border-color:#b9c1cb}.modal-input:focus{border-color:#2465b8}.modal-submit{background:#185ab0;color:white}.modal-submit:hover:not(:disabled){background:#124c98}.modal-error{color:#b42318}.modal-success{color:#25633c}.modal-close:hover{color:#171b22}.resend-btn{color:#185ab0}.security-icon{background:#edf2f8;border-color:#c7cbd0;color:#185ab0}
+@media(max-width:600px){main{padding:24px 16px;align-items:center}.auth-section{padding:26px 22px}.account-heading{font-size:30px}header{padding:16px 20px}}
+
+</style>
 </head>
 
 <body>
@@ -718,7 +747,7 @@
 
     <div class="vertical-divider"></div>
 
-    <section class="auth-section">
+    <section class="auth-section" aria-labelledby="account-heading"><h1 id="account-heading" class="account-heading">Log in to IronGate</h1><p class="account-intro">Access your IronGate products, licenses and services.</p>
 
         <!-- Google -->
 
